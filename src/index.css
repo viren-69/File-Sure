@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Disciplined institutional palette for FileSure */
+  --color-ink-950: #0b1220;
+  --color-navy-900: #102437;
+  --color-navy-800: #19344f;
+  --color-accent-700: #1e3a8a;
+  --color-accent-600: #1d4ed8;
+  --color-surface-canvas: #f7f8fa;
+}
+
+/* Remove native WebKit search cancel button so our custom clear control stays crisp */
+input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+html {
+  background-color: var(--color-surface-canvas);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-surface-canvas);
+  color: var(--color-ink-950);
+}
+
+/* Guarantee single custom chevron across Chromium, Safari, and Firefox */
+select.registry-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: none;
+}
+
+select.registry-select::-ms-expand {
+  display: none;
+}
+
+select.registry-select::picker-icon {
+  display: none;
+}
